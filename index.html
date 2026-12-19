@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting Visualizer · Saher Iqbal</title>
+<meta name="description" content="Watch six sorting algorithms work step by step: bubble, selection, insertion, merge, quick and heap sort, with live comparisons, swaps and complexity.">
+<meta property="og:title" content="Sorting Visualizer">
+<meta property="og:description" content="Watch six sorting algorithms work step by step.">
+<meta property="og:image" content="https://saheriqbaldev-prog.github.io/sorting-visualizer/screenshot.png">
+<meta name="theme-color" content="#131019">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="18" width="5" height="11" rx="1.5" fill="#f2e8d5"/><rect x="10" y="12" width="5" height="17" rx="1.5" fill="#ffb547"/><rect x="17" y="7" width="5" height="22" rx="1.5" fill="#ff5d73"/><rect x="24" y="3" width="5" height="26" rx="1.5" fill="#4fd1a5"/></svg>
+      <div>
+        <h1>Sorting Visualizer</h1>
+        <p>See how each algorithm thinks, one step at a time.</p>
+      </div>
+    </div>
+    <nav class="algos" aria-label="Algorithm" id="algos"></nav>
+  </header>
+
+  <main class="main">
+    <section class="stage-wrap" aria-label="Array">
+      <div class="stage" id="stage" role="img" aria-label="Bars showing the array values"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="k-cmp"></i>Comparing</span>
+        <span><i class="k-swap"></i>Swapping / writing</span>
+        <span><i class="k-pivot"></i>Pivot / current min</span>
+        <span><i class="k-done"></i>In final place</span>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Controls">
+      <div class="btns">
+        <button class="btn primary" id="play" type="button" aria-keyshortcuts="Space"><span class="ico" id="playIco">▶</span><span id="playTxt">Play</span></button>
+        <button class="btn" id="step" type="button" aria-keyshortcuts="ArrowRight" title="One step (→)">Step ›</button>
+        <button class="btn" id="reset" type="button" title="Same array, start again">Reset</button>
+        <button class="btn" id="shuffle" type="button" aria-keyshortcuts="N" title="New array (N)">New array</button>
+      </div>
+      <div class="sliders">
+        <label class="field">
+          <span>Size <b id="sizeOut">40</b></span>
+          <input type="range" id="size" min="8" max="120" value="40">
+        </label>
+        <label class="field">
+          <span>Speed <b id="speedOut">60</b></span>
+          <input type="range" id="speed" min="1" max="100" value="60">
+        </label>
+        <label class="field">
+          <span>Start from</span>
+          <select id="preset">
+            <option value="random">Random</option>
+            <option value="nearly">Nearly sorted</option>
+            <option value="reversed">Reversed</option>
+            <option value="few">Few unique values</option>
+          </select>
+        </label>
+        <label class="toggle"><input type="checkbox" id="sound"><span>Sound</span></label>
+      </div>
+    </section>
+
+    <aside class="info">
+      <div class="card stats" aria-live="polite">
+        <div><span>Comparisons</span><b id="sCmp">0</b></div>
+        <div><span>Swaps</span><b id="sSwap">0</b></div>
+        <div><span>Writes</span><b id="sWrite">0</b></div>
+        <div><span>Status</span><b id="sStatus">Ready</b></div>
+      </div>
+      <div class="card about">
+        <h2 id="aName">Bubble sort</h2>
+        <p id="aText"></p>
+        <table class="cx">
+          <tr><th>Best case</th><td id="cBest"></td></tr>
+          <tr><th>Average case</th><td id="cAvg"></td></tr>
+          <tr><th>Worst case</th><td id="cWorst"></td></tr>
+          <tr><th>Extra space</th><td id="cSpace"></td></tr>
+          <tr><th>Stable</th><td id="cStable"></td></tr>
+        </table>
+      </div>
+      <p class="keys">Keys: <kbd>Space</kbd> play / pause · <kbd>→</kbd> step · <kbd>N</kbd> new array · <kbd>1</kbd>–<kbd>6</kbd> algorithm</p>
+    </aside>
+  </main>
+
+  <footer class="foot">Built by <a href="https://saheriqbaldev-prog.github.io/">Saher Iqbal</a> · <a href="https://github.com/saheriqbaldev-prog/sorting-visualizer">Source</a></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

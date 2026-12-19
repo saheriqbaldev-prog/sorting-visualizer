@@ -1,0 +1,117 @@
+:root {
+  --bg: #131019;
+  --panel: #1c1824;
+  --panel-2: #241f2e;
+  --line: #322c3e;
+  --fg: #f2e8d5;
+  --muted: #a49cb3;
+  --bar: #e9dfcb;
+  --cmp: #ffb547;
+  --swap: #ff5d73;
+  --pivot: #8b7bff;
+  --done: #4fd1a5;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: radial-gradient(1200px 500px at 80% -10%, #2a1f3d 0%, transparent 60%), var(--bg);
+  color: var(--fg);
+  font: 15px/1.55 Sora, system-ui, sans-serif;
+  min-height: 100vh;
+}
+a { color: var(--fg); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cmp); outline-offset: 2px; }
+
+.app { max-width: 1280px; margin: 0 auto; padding: 22px 24px 28px; display: grid; gap: 18px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+.brand p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+.algos { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.algos button {
+  border: 0; background: transparent; padding: 8px 13px; border-radius: 9px; cursor: pointer;
+  color: var(--muted); font-size: 13.5px; font-weight: 500; transition: background .15s, color .15s;
+}
+.algos button:hover { color: var(--fg); }
+.algos button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+.main { display: grid; grid-template-columns: 1fr 320px; grid-template-areas: "stage info" "controls info"; gap: 18px; }
+.stage-wrap { grid-area: stage; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 12px; }
+.stage { height: min(58vh, 520px); min-height: 260px; display: flex; align-items: flex-end; gap: var(--gap, 3px); }
+.bar {
+  flex: 1 1 0; min-width: 1px; background: var(--bar); border-radius: 4px 4px 1px 1px;
+  position: relative; transition: background-color .12s;
+}
+.bar span {
+  position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  font: 500 10.5px/1.8 var(--mono); color: var(--muted);
+}
+.bar.cmp { background: var(--cmp); }
+.bar.swap { background: var(--swap); }
+.bar.pivot { background: var(--pivot); }
+.bar.done { background: var(--done); }
+.bar.cmp.done, .bar.swap.done { background: var(--cmp); }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+.k-cmp { background: var(--cmp); } .k-swap { background: var(--swap); } .k-pivot { background: var(--pivot); } .k-done { background: var(--done); }
+
+.controls { grid-area: controls; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  border: 1px solid var(--line); background: var(--panel-2); padding: 10px 16px; border-radius: 11px; cursor: pointer;
+  font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; transition: transform .1s, background .15s;
+}
+.btn:hover { background: #2e283a; }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.primary { background: var(--done); color: #0d2a20; border-color: transparent; min-width: 108px; justify-content: center; }
+.btn.primary:hover { background: #6ee0b9; }
+.btn.primary.pause { background: var(--cmp); color: #3a2400; }
+.ico { font-size: 12px; }
+.sliders { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.field { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.field b { color: var(--fg); font: 600 12.5px var(--mono); }
+input[type=range] { width: 130px; accent-color: var(--done); }
+select { background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; font-size: 13px; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.toggle input { accent-color: var(--cmp); width: 16px; height: 16px; }
+
+.info { grid-area: info; display: grid; gap: 14px; align-content: start; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.stats span { display: block; font-size: 12px; color: var(--muted); }
+.stats b { font: 600 22px/1.2 var(--mono); }
+#sStatus { font-size: 15px; font-family: Sora, sans-serif; }
+.about h2 { margin: 0 0 8px; font-size: 18px; }
+.about p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.cx { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cx th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 0; }
+.cx td { font: 500 13px var(--mono); padding: 6px 0; text-align: right; white-space: nowrap; }
+.cx tr + tr { border-top: 1px solid var(--line); }
+.keys { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 2; }
+kbd { font: 500 11.5px var(--mono); background: var(--panel-2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; color: var(--fg); }
+
+.foot { color: var(--muted); font-size: 13px; text-align: center; }
+
+@media (max-width: 960px) {
+  .main { grid-template-columns: 1fr; grid-template-areas: "stage" "controls" "info"; }
+  .info { grid-template-columns: 1fr 1fr; }
+  .keys { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .app { padding: 16px 14px 24px; }
+  .algos { width: 100%; }
+  .algos button { flex: 1 1 30%; padding: 8px 6px; }
+  .stage { height: 44vh; }
+  .info { grid-template-columns: 1fr; }
+  .controls, .sliders { gap: 12px; }
+  .btn { padding: 9px 12px; }
+  input[type=range] { width: 110px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
